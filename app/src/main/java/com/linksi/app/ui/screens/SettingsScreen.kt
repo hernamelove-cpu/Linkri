@@ -490,9 +490,11 @@ fun SettingsScreen(
         ThemeSettingsScreen(
             currentThemeMode = state.themeMode,
             useDynamicColor = state.useDynamicColor,
+            selectedAccentTheme = state.accentTheme,
             showQuickFilters = state.showQuickFilters,
             onThemeSelected = { viewModel.setThemeMode(it) },
             onDynamicColorToggled = { viewModel.setDynamicColorEnabled(it) },
+            onAccentThemeSelected = { viewModel.setAccentTheme(it) },
             onQuickFiltersToggled = { viewModel.setShowQuickFilters(it) },
             onBack = { showThemeSettings = false }
         )
