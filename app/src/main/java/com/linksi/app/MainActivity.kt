@@ -81,6 +81,10 @@ class MainActivity : AppCompatActivity() {
                 context.dataStore.data.map { it[APP_THEME] ?: "system" }
             }.collectAsState(initial = "system")
 
+            val accentTheme by remember {
+                context.dataStore.data.map { it[APP_ACCENT_THEME] ?: "ocean" }
+            }.collectAsState(initial = "ocean")
+
             val useDynamicColor by remember {
                 context.dataStore.data.map { it[APP_DYNAMIC_COLOR] ?: false }
             }.collectAsState(initial = false)
@@ -154,7 +158,8 @@ class MainActivity : AppCompatActivity() {
 
             LinksTheme(
                 themeMode = themeMode,
-                useDynamicColor = useDynamicColor
+                useDynamicColor = useDynamicColor,
+                accentTheme = accentTheme
             ) {
                 val importProgress by backgroundImportManager.progress.collectAsState()
 
