@@ -27,6 +27,7 @@ val AI_URL_GROK = stringPreferencesKey("ai_url_grok")
 val AI_URL_OPENROUTER = stringPreferencesKey("ai_url_openrouter")
 val APP_LANGUAGE = stringPreferencesKey("app_language")
 val APP_THEME = stringPreferencesKey("app_theme") // Values: "system", "light", "dark"
+val APP_ACCENT_THEME = stringPreferencesKey("app_accent_theme") // ocean, forest, sunset, lavender, rose
 val APP_AMOLED = booleanPreferencesKey("app_amoled")
 val APP_DYNAMIC_COLOR = booleanPreferencesKey("app_dynamic_color")
 val SHOW_QUICK_FILTERS = booleanPreferencesKey("show_quick_filters")
