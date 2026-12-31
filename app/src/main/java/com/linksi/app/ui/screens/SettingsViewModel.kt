@@ -50,6 +50,7 @@ data class SettingsUiState(
     val selectedLanguage: String = "",
     val themeMode: String = "system",
     val useDynamicColor: Boolean = false,
+    val accentTheme: String = "ocean",
     val isSecurityEnabled: Boolean = false,
     val isBiometricEnabled: Boolean = false,
     val lockDelay: Long = 0L, // 0 means immediate
@@ -117,6 +118,7 @@ class SettingsViewModel @Inject constructor(
                         selectedLanguage = prefs[APP_LANGUAGE] ?: "",
                         themeMode        = prefs[APP_THEME] ?: "system",
                         useDynamicColor  = prefs[APP_DYNAMIC_COLOR] ?: false,
+                        accentTheme      = prefs[APP_ACCENT_THEME] ?: "ocean",
                         isSecurityEnabled = prefs[SECURITY_LOCK_ENABLED] ?: false,
                         isBiometricEnabled = prefs[SECURITY_BIOMETRIC_ENABLED] ?: false,
                         lockDelay = prefs[SECURITY_LOCK_DELAY] ?: 0L,
@@ -366,6 +368,13 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             context.dataStore.edit { it[APP_THEME] = mode }
             _uiState.update { it.copy(themeMode = mode) }
+        }
+    }
+
+    fun setAccentTheme(theme: String) {
+        viewModelScope.launch {
+            context.dataStore.edit { it[APP_ACCENT_THEME] = theme }
+            _uiState.update { it.copy(accentTheme = theme) }
         }
     }
 
