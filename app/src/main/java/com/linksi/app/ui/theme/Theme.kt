@@ -86,6 +86,7 @@ private val LightColorScheme = lightColorScheme(
 fun LinksTheme(
     themeMode: String = "system",
     useDynamicColor: Boolean = false,
+    accentTheme: String = "ocean",
     content: @Composable () -> Unit
 ) {
     val darkTheme = when (themeMode) {
@@ -103,6 +104,25 @@ fun LinksTheme(
         else -> LightColorScheme
     }
 
+    val (accentPrimary, accentSecondary, accentTertiary) = when (accentTheme) {
+        "forest" -> Triple(Color(0xFF3D9B72), Color(0xFF9DBB70), Color(0xFFD5A66F))
+        "sunset" -> Triple(Color(0xFFF07857), Color(0xFFF2B84B), Color(0xFFB58AE8))
+        "lavender" -> Triple(Color(0xFF9B87F5), Color(0xFFD7A4E8), Color(0xFF70A7E8))
+        "rose" -> Triple(Color(0xFFE45D79), Color(0xFFF0A35E), Color(0xFF8798C7))
+        else -> Triple(Color(0xFF5685F5), Color(0xFF45B9B0), Color(0xFF9B9DF2))
+    }
+    val themedColorScheme = colorScheme.copy(
+        primary = accentPrimary,
+        onPrimary = Color.White,
+        primaryContainer = accentPrimary.copy(alpha = if (darkTheme) 0.28f else 0.14f),
+        onPrimaryContainer = if (darkTheme) Color(0xFFEAF0FF) else Color(0xFF17264A),
+        secondary = accentSecondary,
+        onSecondary = Color(0xFF101820),
+        secondaryContainer = accentSecondary.copy(alpha = if (darkTheme) 0.25f else 0.16f),
+        onSecondaryContainer = if (darkTheme) Color(0xFFE6F8F5) else Color(0xFF173B38),
+        tertiary = accentTertiary
+    )
+
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
@@ -117,7 +137,7 @@ fun LinksTheme(
     }
 
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = themedColorScheme,
         typography = LinksTypography,
         content = content
     )

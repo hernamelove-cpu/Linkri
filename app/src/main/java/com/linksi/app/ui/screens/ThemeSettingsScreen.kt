@@ -28,6 +28,8 @@ import com.linksi.app.ui.components.ExpressiveSettingsCard
 fun ThemeSettingsScreen(
     currentThemeMode: String,
     useDynamicColor: Boolean,
+    selectedAccentTheme: String,
+    onAccentThemeSelected: (String) -> Unit,
     showQuickFilters: Boolean,
     onThemeSelected: (String) -> Unit,
     onDynamicColorToggled: (Boolean) -> Unit,
@@ -118,6 +120,42 @@ fun ThemeSettingsScreen(
                         selected = currentThemeMode == "dark",
                         onClick = { onThemeSelected("dark") }
                     )
+                }
+            }
+
+            item {
+                Text(
+                    text = "Accent palette",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(start = 8.dp, top = 8.dp, bottom = 4.dp)
+                )
+                val palettes = listOf(
+                    Triple("Ocean", "ocean", Color(0xFF5685F5)),
+                    Triple("Forest", "forest", Color(0xFF3D9B72)),
+                    Triple("Sunset", "sunset", Color(0xFFF07857)),
+                    Triple("Lavender", "lavender", Color(0xFF9B87F5)),
+                    Triple("Rose", "rose", Color(0xFFE45D79))
+                )
+                ExpressiveSettingsCard {
+                    palettes.forEach { (label, key, swatch) ->
+                        ListItem(
+                            headlineContent = { Text(label, fontWeight = if (selectedAccentTheme == key) FontWeight.Bold else FontWeight.Medium) },
+                            supportingContent = { Text(if (selectedAccentTheme == key) "Selected palette" else "Apply $label accents", style = MaterialTheme.typography.labelSmall) },
+                            leadingContent = {
+                                Box(
+                                    modifier = Modifier.size(34.dp).clip(CircleShape).background(swatch),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    if (selectedAccentTheme == key) Icon(Icons.Outlined.Check, null, tint = Color.White, modifier = Modifier.size(18.dp))
+                                }
+                            },
+                            trailingContent = { RadioButton(selected = selectedAccentTheme == key, onClick = { onAccentThemeSelected(key) }) },
+                            modifier = Modifier.clickable { onAccentThemeSelected(key) },
+                            colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+                        )
+                    }
                 }
             }
 
